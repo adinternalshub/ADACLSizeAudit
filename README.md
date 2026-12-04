@@ -18,13 +18,65 @@
   <a href="https://adinternalshub.com/"><img src="https://img.shields.io/badge/adinternalshub.com-0f6cbd.svg" alt="adinternalshub.com"></a>
 </p>
 
+<p align="center">
+  <img src="docs/images/tour.gif" alt="A tour of the ADACLSizeAudit dashboard: overview, objects, propagation, trustees and checks (sample lab data)" width="900"><br>
+  <sub>Screenshots show sample data from a lab domain.</sub>
+</p>
+
 ---
 
 ## Download
 
-Grab the latest prebuilt `ADACLSizeAudit.exe` from the [**Releases**](https://github.com/adinternalshub/ADACLSizeAudit/releases) page — no build step needed.
-It is a single self-contained executable; copy it to a management workstation and run it.
-Prefer to build from source? See [Build](#build) below.
+**PowerShell, one line, no installer** (downloads the latest release into the current folder):
+
+```powershell
+iwr https://github.com/adinternalshub/ADACLSizeAudit/releases/latest/download/ADACLSizeAudit.exe -OutFile ADACLSizeAudit.exe; .\ADACLSizeAudit.exe
+```
+
+**winget** (once Microsoft has reviewed the package):
+
+```powershell
+winget install ADInternalsHub.ADACLSizeAudit
+```
+
+**Scoop:**
+
+```powershell
+scoop install https://raw.githubusercontent.com/adinternalshub/ADACLSizeAudit/main/packaging/scoop/adaclsizeaudit.json
+```
+
+Or download `ADACLSizeAudit.exe` (and the optional `ADACLSizeAudit.exe.config`) from the
+[**Releases**](https://github.com/adinternalshub/ADACLSizeAudit/releases/latest) page. There is nothing to install.
+
+**Check what you downloaded.** Every release lists the SHA-256 hash of each file. Compare it before you run the exe on a
+server:
+
+```powershell
+Get-FileHash .\ADACLSizeAudit.exe -Algorithm SHA256
+```
+
+Code signing: this tool is applying for free code signing from the [SignPath Foundation](https://signpath.org/) (see the
+[code signing policy](CODE_SIGNING_POLICY.md)). Until that is approved, the exe is not signed, so Windows SmartScreen may
+warn on first start. The hashes and the open build log on GitHub Actions show that the file is exactly what the public
+source produced.
+
+Want to build it yourself? See [Build](#build).
+
+## How it compares
+
+| | **ADACLSizeAudit** | AD ACL Scanner | SDDL length check (`(Get-Acl ...).Sddl.Length`) |
+|---|---|---|---|
+| Main job | Find descriptors close to the 64 KB limit and explain why | Report and compare permissions (DACL/SACL), effective rights | A quick guess at size |
+| Size it measures | **Real binary size**, against warning, critical and limit thresholds | Security descriptor size in bytes per object | SDDL text length, which is not the binary size |
+| Why it is large: DACL/SACL bytes, explicit vs inherited, largest ACE, ACEs left | **Yes** | No | No |
+| Containers ranked by inheritable payload pushed to every child | **Yes** | No | No |
+| Trustees that fill the flagged descriptors | **Yes** | No | No |
+| Baseline compare between runs | **Yes** (JSON snapshot) | Compare against a previous report | No |
+| Permission reporting, effective rights, risky templates | No | **Yes** | No |
+| Form | One C# exe, HTML dashboard, CSV, headless mode | PowerShell script with a GUI | One line of PowerShell |
+
+AD ACL Scanner is the tool I use to read permissions. ADACLSizeAudit answers a narrower question: which objects are
+running out of room, and which delegation is filling them.
 
 ## Why this tool exists
 
