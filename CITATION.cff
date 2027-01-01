@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "ADACLSizeAudit"
+abstract: "Measures the real binary size of every Active Directory security descriptor (nTSecurityDescriptor) against the 64 KB limit and explains why large descriptors are large: DACL and SACL bytes, inherited payload pushed by containers, and the trustees that fill them. HTML dashboard, CSV and JSON baseline. Read-only."
+authors:
+  - family-names: Kunjilikkattil
+    given-names: Jinish
+    orcid: "https://orcid.org/0009-0006-7945-7485"
+    affiliation: ADInternals Hub
+    website: "https://adinternalshub.com/"
+repository-code: "https://github.com/adinternalshub/ADACLSizeAudit"
+url: "https://github.com/adinternalshub/ADACLSizeAudit"
+license: MIT
+version: "2.0.3"
+date-released: "2027-01-01"
+keywords:
+  - active-directory
+  - acl
+  - security-descriptor
+  - ldap
+  - security
+  - windows-server

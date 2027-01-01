@@ -13,7 +13,7 @@ namespace ADACLSizeAudit
         public const string Name = "ADACLSizeAudit";
         public const string Binary = "ADACLSizeAudit.exe";
         public const string Title = "AD ACL Size Audit";
-        public const string Version = "2.0.2";
+        public const string Version = "2.0.3";
         public const string BuildDate = "2026-11-25";
         public const string Classification = "Open source (MIT License)";
         public const string Author = "Jinish Kunjilikkattil";
@@ -27,6 +27,7 @@ namespace ADACLSizeAudit
 
         public static readonly string[][] ReleaseNotes = new string[][]
         {
+            new string[] { "2.0.3", "2027-01-01", "Packaging and citation release. No change to what the tool does. Added a privacy policy (PRIVACY.md), CITATION.cff with the author ORCID iD, a code signing policy, winget and Scoop manifests, one-line install instructions, and SHA-256 hashes in every release. Each release is now archived on Zenodo with a DOI." },
             new string[] { "2.0.2", "2026-11-25", "Fix: when the SACL is requested by an account without \"Manage auditing and security log\" on the DC, Active Directory silently omits nTSecurityDescriptor and every object was reported as unreadable. The tool now detects this, falls back to owner, group and DACL, and says so in the Checks tab. ADUC error text corrected to \"A constraint violation occurred\"." },
             new string[] { "2.0.1", "2026-11-10", "First public open-source release under the MIT License; rebranded for adinternalshub.com. No measurement logic changed." },
             new string[] { "2.0.1", "2026-10-28", "Build fix for the Microsoft C# compiler (ambiguous numeric overloads in the JSON writer, CS0121)." },
