@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-7945-7485"
     affiliation: ADInternals Hub
     website: "https://adinternalshub.com/"
+doi: "10.5281/zenodo.25856141"
 repository-code: "https://github.com/adinternalshub/ADACLSizeAudit"
 url: "https://github.com/adinternalshub/ADACLSizeAudit"
 license: MIT

@@ -13,6 +13,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
+  <a href="https://doi.org/10.5281/zenodo.25856141"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25856141.svg" alt="DOI"></a>
   <img src="https://img.shields.io/badge/platform-Windows-0078D6.svg" alt="Windows">
   <img src="https://img.shields.io/badge/.NET%20Framework-4.0%2B-512BD4.svg" alt=".NET Framework 4.0+">
   <a href="https://adinternalshub.com/"><img src="https://img.shields.io/badge/adinternalshub.com-0f6cbd.svg" alt="adinternalshub.com"></a>

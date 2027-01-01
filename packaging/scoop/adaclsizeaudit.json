@@ -1,14 +1,14 @@
 {
-    "version": "2.0.2",
+    "version": "2.0.3",
     "description": "Measures the real binary size of every Active Directory security descriptor against the 64 KB limit.",
     "homepage": "https://github.com/adinternalshub/ADACLSizeAudit",
     "license": "MIT",
     "url": [
-        "https://github.com/adinternalshub/ADACLSizeAudit/releases/download/v2.0.2/ADACLSizeAudit.exe",
-        "https://github.com/adinternalshub/ADACLSizeAudit/releases/download/v2.0.2/ADACLSizeAudit.exe.config"
+        "https://github.com/adinternalshub/ADACLSizeAudit/releases/download/v2.0.3/ADACLSizeAudit.exe",
+        "https://github.com/adinternalshub/ADACLSizeAudit/releases/download/v2.0.3/ADACLSizeAudit.exe.config"
     ],
     "hash": [
-        "f5721dcc682e74f0763256cad4064b81d8268343af0d2cd4f9906d31317b3215",
+        "b8e809067c2c5c5b19f8ad2e47762b94f528dcb73b8018c2b858f7a8efec3cb9",
         "c2242e0ba816fa6b573acf4caba6888484a41b550b11a86ad41ea517b769ab36"
     ],
     "bin": "ADACLSizeAudit.exe",
